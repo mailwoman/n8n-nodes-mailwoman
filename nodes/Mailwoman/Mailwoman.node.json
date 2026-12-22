@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-mailwoman.mailwoman",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Development", "Utility"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/mailwoman/n8n-nodes-mailwoman#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/mailwoman/n8n-nodes-mailwoman"
+			}
+		]
+	}
+}

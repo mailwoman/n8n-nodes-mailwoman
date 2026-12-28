@@ -1,6 +1,6 @@
 # n8n-nodes-mailwoman
 
-Official [n8n](https://n8n.io/) community node for [Mailwoman](https://mailwoman.post) — a calibrated, multilingual postal-address parser, geocoder, reverse geocoder, formatter, and standardizer.
+Official [n8n](https://n8n.io/) community node for [Mailwoman](https://mailwoman.post) — the offline address intelligence platform for parsing, geocoding, reverse geocoding, formatting, and standardization.
 
 Built to meet [n8n Verified Community Node](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/) standards: zero runtime dependencies, MIT license, `usableAsTool: true` for n8n AI Agents, and GitHub Actions OIDC provenance publishing.
 

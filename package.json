@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-mailwoman",
   "version": "0.1.0",
-  "description": "n8n community node for Mailwoman — postal address parsing, forward geocoding, reverse geocoding, formatting, and standardization",
+  "description": "n8n community node for Mailwoman — offline address intelligence for parsing, geocoding, reverse geocoding, formatting, and standardization",
   "keywords": [
     "n8n-community-node-package",
     "n8n",

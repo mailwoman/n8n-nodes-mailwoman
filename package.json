@@ -1,55 +1,69 @@
 {
-  "name": "n8n-nodes-mailwoman",
-  "version": "0.1.0",
-  "description": "n8n community node for Mailwoman — offline address intelligence for parsing, geocoding, reverse geocoding, formatting, and standardization",
-  "keywords": [
-    "n8n-community-node-package",
-    "n8n",
-    "mailwoman",
-    "address-parsing",
-    "geocoding",
-    "reverse-geocoding",
-    "postal-address"
-  ],
-  "license": "MIT",
-  "homepage": "https://mailwoman.post",
-  "author": {
-    "name": "Teffen Ellis",
-    "email": "teffen@sister.software"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mailwoman/n8n-nodes-mailwoman.git"
-  },
-  "main": "index.js",
-  "scripts": {
-    "build": "n8n-node build",
-    "dev": "n8n-node dev",
-    "lint": "n8n-node lint",
-    "lint:fix": "n8n-node lint --fix",
-    "test": "node --test test/*.test.mjs",
-    "typecheck": "tsc --noEmit"
-  },
-  "files": [
-    "dist"
-  ],
-  "n8n": {
-    "n8nNodesApiVersion": 1,
-    "strict": true,
-    "credentials": [
-      "dist/credentials/MailwomanApi.credentials.js"
-    ],
-    "nodes": [
-      "dist/nodes/Mailwoman/Mailwoman.node.js"
-    ]
-  },
-  "peerDependencies": {
-    "n8n-workflow": "*"
-  },
-  "devDependencies": {
-    "@n8n/node-cli": "^1.7.3",
-    "@types/node": "^22.0.0",
-    "n8n-workflow": "^3.7.2",
-    "typescript": "^5.9.2"
-  }
+	"name": "n8n-nodes-mailwoman",
+	"version": "0.1.0",
+	"description": "n8n community node for Mailwoman — offline address intelligence for parsing, geocoding, reverse geocoding, formatting, and standardization",
+	"keywords": [
+		"address-parsing",
+		"geocoding",
+		"mailwoman",
+		"n8n",
+		"n8n-community-node-package",
+		"postal-address",
+		"reverse-geocoding"
+	],
+	"homepage": "https://mailwoman.post",
+	"license": "MIT",
+	"author": {
+		"name": "Teffen Ellis",
+		"email": "teffen@sister.software"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/mailwoman/n8n-nodes-mailwoman.git"
+	},
+	"files": [
+		"dist"
+	],
+	"main": "index.js",
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"fix:oxlint": "oxlint --fix",
+		"format": "oxfmt .",
+		"lint": "run-s lint:n8n lint:oxlint lint:oxfmt",
+		"lint:fix": "run-s lint:n8n:fix fix:oxlint format",
+		"lint:n8n": "n8n-node lint",
+		"lint:n8n:fix": "n8n-node lint --fix",
+		"lint:oxfmt": "oxfmt --check .",
+		"lint:oxlint": "oxlint",
+		"test": "node --test test/*.test.mjs",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.7.3",
+		"@sister.software/oxfmt-config": "^15.1.1",
+		"@sister.software/oxlint-config": "^15.1.1",
+		"@types/node": "^22.0.0",
+		"eslint": "9.29.0",
+		"n8n-workflow": "^3.7.2",
+		"npm-run-all": "^4.1.5",
+		"oxfmt": "0.83.0",
+		"oxlint": "1.98.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"typescript": "^5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"packageManager": "yarn@4.19.0",
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MailwomanApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Mailwoman/Mailwoman.node.js"
+		]
+	}
 }

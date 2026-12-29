@@ -22,8 +22,8 @@ npm install n8n-nodes-mailwoman
 
 Create a **Mailwoman API** credential in n8n:
 
-- **Base URL** *(required)*: Base URL of your Mailwoman HTTP API server. Defaults to `http://localhost:9895` (the default port for `mailwoman serve`, Docker, and Helm deployments).
-- **API Key** *(optional)*: Bearer token sent as `Authorization: Bearer <token>` when your Mailwoman instance sits behind an authenticated reverse proxy or hosted endpoint. Leave blank for unauthenticated local deployments.
+- **Base URL** _(required)_: Base URL of your Mailwoman HTTP API server. Defaults to `http://localhost:9895` (the default port for `mailwoman serve`, Docker, and Helm deployments).
+- **API Key** _(optional)_: Bearer token sent as `Authorization: Bearer <token>` when your Mailwoman instance sits behind an authenticated reverse proxy or hosted endpoint. Leave blank for unauthenticated local deployments.
 
 The credential test sends `GET /health` to verify connectivity and liveness.
 
@@ -31,12 +31,12 @@ The credential test sends `GET /health` to verify connectivity and liveness.
 
 All operations support n8n AI Agent tool invocation (`usableAsTool: true`) and per-item `Continue On Fail` error handling.
 
-| Operation | HTTP Endpoint | Description |
-| --- | --- | --- |
-| **Parse Address** | `POST /parse` | Parse a freeform or formatted postal address into structured components and a decoded address tree. Works immediately in parse-only mode with zero external gazetteer data. |
-| **Geocode Address** | `POST /geocode` | Resolve a postal address to WGS-84 coordinates, administrative hierarchy, provenance, optional placement positions, coordinate bias, parent scoping, and optional postal standardization. |
-| **Reverse Geocode** | `POST /reverse` | Resolve a WGS-84 `(lat, lon)` coordinate to its containing Who's On First administrative hierarchy with optional `layers` and `limit` filters. |
-| **Format Address** | `POST /format` | Render structured address components for a country into postal envelope lines, a canonical match key, optional postal standardization diagnostics, and optional UPU S42 (`U40.*`) elements. |
+| Operation               | HTTP Endpoint       | Description                                                                                                                                                                                                   |
+| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Parse Address**       | `POST /parse`       | Parse a freeform or formatted postal address into structured components and a decoded address tree. Works immediately in parse-only mode with zero external gazetteer data.                                   |
+| **Geocode Address**     | `POST /geocode`     | Resolve a postal address to WGS-84 coordinates, administrative hierarchy, provenance, optional placement positions, coordinate bias, parent scoping, and optional postal standardization.                     |
+| **Reverse Geocode**     | `POST /reverse`     | Resolve a WGS-84 `(lat, lon)` coordinate to its containing Who's On First administrative hierarchy with optional `layers` and `limit` filters.                                                                |
+| **Format Address**      | `POST /format`      | Render structured address components for a country into postal envelope lines, a canonical match key, optional postal standardization diagnostics, and optional UPU S42 (`U40.*`) elements.                   |
 | **Standardize Address** | `POST /standardize` | Verify an address against postal registers and return canonicalized fields, formatting changes, field provenance, and action verdicts (`national`, `usps-pub28`, `afnor-nf-z-10-011`, `din-5008`, `upu-s42`). |
 
 ## Running a Self-Hosted Mailwoman Server
